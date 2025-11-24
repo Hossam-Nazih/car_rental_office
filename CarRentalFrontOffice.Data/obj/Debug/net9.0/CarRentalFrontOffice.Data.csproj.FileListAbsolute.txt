@@ -1,0 +1,5 @@
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Data\obj\Debug\net9.0\CarRentalFrontOffice.Data.csproj.AssemblyReference.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Data\obj\Debug\net9.0\CarRentalFrontOffice.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Data\obj\Debug\net9.0\CarRentalFrontOffice.Data.AssemblyInfoInputs.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Data\obj\Debug\net9.0\CarRentalFrontOffice.Data.AssemblyInfo.cs
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Data\obj\Debug\net9.0\CarRentalFrontOffice.Data.csproj.CoreCompileInputs.cache

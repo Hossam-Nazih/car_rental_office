@@ -1,0 +1,69 @@
+@model IEnumerable<CarRentalFrontOffice.Models.Location>
+
+@{
+    ViewData["Title"] = "Mes Locations";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Numéro</th>
+                    <th>Véhicule</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var location in Model)
+                {
+                    <tr>
+                        <td>@location.NumeroReservation</td>
+                        <td>@location.Vehicule.Marque @location.Vehicule.Modele</td>
+                        <td>@location.DateDebut.ToString("dd/MM/yyyy")</td>
+                        <td>@location.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td>@location.MontantTotal.ToString("C")</td>
+                        <td>
+                            @switch (location.Statut)
+                            {
+                                case "En attente":
+                                    <span class="badge bg-warning">En attente</span>
+                                    break;
+                                case "Confirmée":
+                                    <span class="badge bg-success">Confirmée</span>
+                                    break;
+                                case "Annulée":
+                                    <span class="badge bg-danger">Annulée</span>
+                                    break;
+                                case "Terminée":
+                                    <span class="badge bg-secondary">Terminée</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-info">@location.Statut</span>
+                                    break;
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@location.LocationId" class="btn btn-sm btn-info">Détails</a>
+                            <a asp-action="DownloadPdf" asp-route-id="@location.LocationId" class="btn btn-sm btn-primary">PDF</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <p>Vous n'avez pas encore de location.</p>
+        <a asp-controller="Vehicule" asp-action="Index" class="btn btn-primary">Parcourir les véhicules</a>
+    </div>
+}

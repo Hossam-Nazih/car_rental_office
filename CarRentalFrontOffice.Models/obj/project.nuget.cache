@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "Zp8Dxx9E/2U=",
+  "success": true,
+  "projectFilePath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Hossam\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

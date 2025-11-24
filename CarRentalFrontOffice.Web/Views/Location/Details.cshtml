@@ -1,0 +1,113 @@
+@model CarRentalFrontOffice.Models.Location
+
+@{
+    ViewData["Title"] = $"Réservation {Model.NumeroReservation}";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>Détails de la réservation</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Numéro de réservation:</strong>
+                        <p>@Model.NumeroReservation</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Date de demande:</strong>
+                        <p>@Model.DateDemande.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Statut:</strong>
+                        <p>
+                            @switch (Model.Statut)
+                            {
+                                case "En attente":
+                                    <span class="badge bg-warning">En attente</span>
+                                    break;
+                                case "Confirmée":
+                                    <span class="badge bg-success">Confirmée</span>
+                                    break;
+                                case "Annulée":
+                                    <span class="badge bg-danger">Annulée</span>
+                                    break;
+                                case "Terminée":
+                                    <span class="badge bg-secondary">Terminée</span>
+                                    break;
+                            }
+                        </p>
+                    </div>
+                </div>
+                
+                <hr />
+                
+                <h4>Informations du véhicule</h4>
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>
+                            <strong>Véhicule:</strong> @Model.Vehicule.Marque @Model.Vehicule.Modele<br />
+                            <strong>Immatriculation:</strong> @Model.Vehicule.Immatriculation<br />
+                            <strong>Type:</strong> @Model.Vehicule.TypeVehicule.Nom<br />
+                        </p>
+                    </div>
+                </div>
+                
+                <hr />
+                
+                <h4>Période de location</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Date de début:</strong>
+                        <p>@Model.DateDebut.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Date de fin:</strong>
+                        <p>@Model.DateFin.ToString("dd/MM/yyyy")</p>
+                    </div>
+                </div>
+                <p><strong>Durée:</strong> @((Model.DateFin - Model.DateDebut).Days) jours</p>
+                
+                <hr />
+                
+                <h4>Tarification</h4>
+                <p class="fs-4"><strong>Montant total:</strong> <span class="text-success">@Model.MontantTotal.ToString("C")</span></p>
+            </div>
+            <div class="card-footer">
+                <a asp-action="DownloadPdf" asp-route-id="@Model.LocationId" class="btn btn-primary">
+                    Télécharger le bon de réservation (PDF)
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Retour à mes locations</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        @if (!string.IsNullOrEmpty(Model.Vehicule.ImageUrl))
+        {
+            <img src="@Model.Vehicule.ImageUrl" class="img-fluid rounded" alt="@Model.Vehicule.Marque @Model.Vehicule.Modele" />
+        }
+        
+        @if (Model.Paiement != null)
+        {
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5>Informations de paiement</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>Montant:</strong> @Model.Paiement.Montant.ToString("C")<br />
+                        <strong>Méthode:</strong> @Model.Paiement.MethodePaiement<br />
+                        <strong>Statut:</strong> @Model.Paiement.Statut<br />
+                        <strong>Référence:</strong> @Model.Paiement.Reference
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
