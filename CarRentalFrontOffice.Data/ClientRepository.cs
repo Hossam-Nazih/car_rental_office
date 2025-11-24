@@ -11,12 +11,12 @@ namespace CarRentalFrontOffice.Data.Repositories
         {
         }
         
-        public async Task<Client> GetByEmailAsync(string email)
+        public async Task<Client?> GetByEmailAsync(string email)
         {
             return await _dbSet.FirstOrDefaultAsync(c => c.Email == email);
         }
         
-        public async Task<Client> AuthenticateAsync(string email, string password)
+        public async Task<Client?> AuthenticateAsync(string email, string password)
         {
             // Note: En production, utilisez un hashage approprié (BCrypt, etc.)
             return await _dbSet.FirstOrDefaultAsync(

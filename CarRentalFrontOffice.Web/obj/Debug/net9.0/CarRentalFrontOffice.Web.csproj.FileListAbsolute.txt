@@ -1,0 +1,10 @@
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.csproj.AssemblyReference.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.AssemblyInfoInputs.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.AssemblyInfo.cs
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.csproj.CoreCompileInputs.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.RazorAssemblyInfo.cache
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.RazorAssemblyInfo.cs
+C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\obj\Debug\net9.0\CarRentalFrontOffice.Web.sourcelink.json
