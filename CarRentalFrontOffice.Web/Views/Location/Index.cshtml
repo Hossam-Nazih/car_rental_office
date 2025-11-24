@@ -26,7 +26,7 @@
                 {
                     <tr>
                         <td>@location.NumeroReservation</td>
-                        <td>@location.Vehicule.Marque @location.Vehicule.Modele</td>
+                        <td>@location.Vehicule?.Marque @location.Vehicule?.Modele</td>
                         <td>@location.DateDebut.ToString("dd/MM/yyyy")</td>
                         <td>@location.DateFin.ToString("dd/MM/yyyy")</td>
                         <td>@location.MontantTotal.ToString("C")</td>

@@ -12,7 +12,7 @@ namespace CarRentalFrontOffice.Web.Controllers
             _vehiculeRepository = vehiculeRepository;
         }
         
-        public async Task<IActionResult> Index(int? typeId, string marque, decimal? prixMax)
+        public async Task<IActionResult> Index(int? typeId, string? marque, decimal? prixMax)
         {
             var vehicules = await _vehiculeRepository.GetAvailableVehiclesAsync();
             

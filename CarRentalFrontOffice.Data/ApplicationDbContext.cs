@@ -26,7 +26,7 @@ namespace CarRentalFrontOffice.Data
                 entity.HasKey(e => e.ClientId);
                 entity.Property(e => e.Email).IsRequired();
                 entity.HasIndex(e => e.Email).IsUnique();
-                entity.Property(e => e.DateInscription).HasDefaultValueSql("GETDATE()");
+                entity.Property(e => e.DateInscription).HasDefaultValueSql("CURRENT_TIMESTAMP(6)");
             });
             
             // Vehicule
@@ -47,7 +47,7 @@ namespace CarRentalFrontOffice.Data
             {
                 entity.HasKey(e => e.LocationId);
                 entity.Property(e => e.MontantTotal).HasColumnType("decimal(18,2)");
-                entity.Property(e => e.DateDemande).HasDefaultValueSql("GETDATE()");
+                entity.Property(e => e.DateDemande).HasDefaultValueSql("CURRENT_TIMESTAMP(6)");
                 
                 entity.HasOne(e => e.Client)
                     .WithMany(c => c.Locations)

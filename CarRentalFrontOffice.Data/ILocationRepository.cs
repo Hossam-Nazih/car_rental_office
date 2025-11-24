@@ -7,6 +7,6 @@ namespace CarRentalFrontOffice.Data.Repositories
     public interface ILocationRepository : IRepository<Location>
     {
         Task<IEnumerable<Location>> GetClientLocationsAsync(int clientId);
-        Task<Location> GetLocationWithDetailsAsync(int locationId);
+        Task<Location?> GetLocationWithDetailsAsync(int locationId);
     }
 }

@@ -35,6 +35,7 @@ namespace CarRentalFrontOffice.Web.Controllers
         private int GetCurrentClientId()
         {
             var clientIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (clientIdClaim == null) return 0;
             return int.Parse(clientIdClaim);
         }
         
@@ -80,11 +81,14 @@ namespace CarRentalFrontOffice.Web.Controllers
                 
                 // Envoyer l'email de confirmation
                 var client = await _clientRepository.GetByIdAsync(clientId);
-                await _emailService.SendReservationConfirmationAsync(
-                    client.Email,
-                    $"{client.Prenom} {client.Nom}",
-                    location.NumeroReservation
-                );
+                if (client != null)
+                {
+                    await _emailService.SendReservationConfirmationAsync(
+                        client.Email,
+                        $"{client.Prenom} {client.Nom}",
+                        location.NumeroReservation ?? "N/A"
+                    );
+                }
                 
                 TempData["Success"] = "Votre demande de location a été enregistrée avec succès!";
                 return RedirectToAction("Details", new { id = location.LocationId });

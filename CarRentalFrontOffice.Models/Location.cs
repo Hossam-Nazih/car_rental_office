@@ -8,10 +8,10 @@ namespace CarRentalFrontOffice.Models
         public int LocationId { get; set; }
         
         public int ClientId { get; set; }
-        public Client Client { get; set; }
+        public Client? Client { get; set; }
         
         public int VehiculeId { get; set; }
-        public Vehicule Vehicule { get; set; }
+        public Vehicule? Vehicule { get; set; }
         
         [Required]
         public DateTime DateDebut { get; set; }
@@ -23,15 +23,15 @@ namespace CarRentalFrontOffice.Models
         
         [Required]
         [StringLength(50)]
-        public string Statut { get; set; } // En attente, Confirmée, Annulée, Terminée
+        public string Statut { get; set; } = string.Empty;
         
         public DateTime DateDemande { get; set; }
         
-        public string QRCode { get; set; }
+        public string? QRCode { get; set; }
         
-        public string NumeroReservation { get; set; }
+        public string? NumeroReservation { get; set; }
         
         // Navigation
-        public Paiement Paiement { get; set; }
+        public Paiement? Paiement { get; set; }
     }
 }

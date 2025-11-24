@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace CarRentalFrontOffice.Models
@@ -8,12 +9,12 @@ namespace CarRentalFrontOffice.Models
         
         [Required]
         [StringLength(50)]
-        public string Nom { get; set; }
+        public string Nom { get; set; } = string.Empty;
         
         [StringLength(200)]
-        public string Description { get; set; }
+        public string? Description { get; set; }
         
         // Navigation
-        public ICollection<Vehicule> Vehicules { get; set; }
+        public ICollection<Vehicule>? Vehicules { get; set; }
     }
 }

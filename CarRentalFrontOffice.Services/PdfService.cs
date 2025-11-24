@@ -42,21 +42,30 @@ namespace CarRentalFrontOffice.Services
                 document.Add(new Paragraph($"Numéro de réservation: {location.NumeroReservation}", boldFont));
                 document.Add(new Paragraph($"Date de demande: {location.DateDemande:dd/MM/yyyy}", normalFont));
                 document.Add(new Paragraph($"Statut: {location.Statut}", normalFont));
-                document.Add(new Paragraph(" ")); // Ligne vide au lieu de Chunk.NEWLINE
+                document.Add(new Paragraph(" ")); // Ligne vide
                 
                 // Informations client
-                document.Add(new Paragraph("INFORMATIONS CLIENT", boldFont));
-                document.Add(new Paragraph($"Nom: {location.Client.Nom} {location.Client.Prenom}", normalFont));
-                document.Add(new Paragraph($"Email: {location.Client.Email}", normalFont));
-                document.Add(new Paragraph($"Téléphone: {location.Client.Telephone}", normalFont));
-                document.Add(new Paragraph(" ")); // Ligne vide
+                if (location.Client != null)
+                {
+                    document.Add(new Paragraph("INFORMATIONS CLIENT", boldFont));
+                    document.Add(new Paragraph($"Nom: {location.Client.Nom} {location.Client.Prenom}", normalFont));
+                    document.Add(new Paragraph($"Email: {location.Client.Email}", normalFont));
+                    document.Add(new Paragraph($"Téléphone: {location.Client.Telephone}", normalFont));
+                    document.Add(new Paragraph(" ")); // Ligne vide
+                }
                 
                 // Informations véhicule
-                document.Add(new Paragraph("INFORMATIONS VÉHICULE", boldFont));
-                document.Add(new Paragraph($"Véhicule: {location.Vehicule.Marque} {location.Vehicule.Modele}", normalFont));
-                document.Add(new Paragraph($"Immatriculation: {location.Vehicule.Immatriculation}", normalFont));
-                document.Add(new Paragraph($"Type: {location.Vehicule.TypeVehicule.Nom}", normalFont));
-                document.Add(new Paragraph(" ")); // Ligne vide
+                if (location.Vehicule != null)
+                {
+                    document.Add(new Paragraph("INFORMATIONS VÉHICULE", boldFont));
+                    document.Add(new Paragraph($"Véhicule: {location.Vehicule.Marque} {location.Vehicule.Modele}", normalFont));
+                    document.Add(new Paragraph($"Immatriculation: {location.Vehicule.Immatriculation}", normalFont));
+                    if (location.Vehicule.TypeVehicule != null)
+                    {
+                        document.Add(new Paragraph($"Type: {location.Vehicule.TypeVehicule.Nom}", normalFont));
+                    }
+                    document.Add(new Paragraph(" ")); // Ligne vide
+                }
                 
                 // Détails de location
                 document.Add(new Paragraph("DÉTAILS DE LA LOCATION", boldFont));
@@ -65,7 +74,7 @@ namespace CarRentalFrontOffice.Services
                 document.Add(new Paragraph($"Durée: {(location.DateFin - location.DateDebut).Days} jours", normalFont));
                 document.Add(new Paragraph(" ")); // Ligne vide
                 
-                // Montant total avec style
+                // Montant total
                 var montantParagraph = new Paragraph($"MONTANT TOTAL: {location.MontantTotal:C}", boldFont)
                 {
                     SpacingBefore = 10,

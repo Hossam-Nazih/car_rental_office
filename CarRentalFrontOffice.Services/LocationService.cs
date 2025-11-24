@@ -57,7 +57,7 @@ namespace CarRentalFrontOffice.Services
             return await _locationRepository.GetClientLocationsAsync(clientId);
         }
         
-        public async Task<Location> GetLocationDetailsAsync(int locationId)
+        public async Task<Location?> GetLocationDetailsAsync(int locationId)
         {
             return await _locationRepository.GetLocationWithDetailsAsync(locationId);
         }

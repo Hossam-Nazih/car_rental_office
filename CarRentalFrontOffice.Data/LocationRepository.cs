@@ -22,7 +22,7 @@ namespace CarRentalFrontOffice.Data.Repositories
                 .ToListAsync();
         }
         
-        public async Task<Location> GetLocationWithDetailsAsync(int locationId)
+        public async Task<Location?> GetLocationWithDetailsAsync(int locationId)
         {
             return await _dbSet
                 .Include(l => l.Client)
