@@ -24,6 +24,9 @@
             <tbody>
                 @foreach (var location in Model)
                 {
+                    var canModify = location.Statut == "En attente" && location.DateDebut > DateTime.Now;
+                    var canCancel = location.Statut == "En attente" || location.Statut == "Confirmée";
+                    
                     <tr>
                         <td>@location.NumeroReservation</td>
                         <td>@location.Vehicule?.Marque @location.Vehicule?.Modele</td>
@@ -51,8 +54,25 @@
                             }
                         </td>
                         <td>
-                            <a asp-action="Details" asp-route-id="@location.LocationId" class="btn btn-sm btn-info">Détails</a>
-                            <a asp-action="DownloadPdf" asp-route-id="@location.LocationId" class="btn btn-sm btn-primary">PDF</a>
+                            <div class="btn-group" role="group">
+                                <a asp-action="Details" asp-route-id="@location.LocationId" 
+                                   class="btn btn-sm btn-info" title="Voir détails">
+                                    👁️
+                                </a>
+                                
+                                @if (canModify)
+                                {
+                                    <a asp-action="Edit" asp-route-id="@location.LocationId" 
+                                       class="btn btn-sm btn-warning" title="Modifier">
+                                        ✏️
+                                    </a>
+                                }
+                                
+                                <a asp-action="DownloadPdf" asp-route-id="@location.LocationId" 
+                                   class="btn btn-sm btn-primary" title="Télécharger PDF">
+                                    📄
+                                </a>
+                            </div>
                         </td>
                     </tr>
                 }

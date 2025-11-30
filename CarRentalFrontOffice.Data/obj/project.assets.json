@@ -2619,11 +2619,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\CarRentalFrontOffice.Data.csproj",
+      "projectUniqueName": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\CarRentalFrontOffice.Data.csproj",
       "projectName": "CarRentalFrontOffice.Data",
-      "projectPath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\CarRentalFrontOffice.Data.csproj",
+      "projectPath": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\CarRentalFrontOffice.Data.csproj",
       "packagesPath": "C:\\Users\\Hossam\\.nuget\\packages\\",
-      "outputPath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\obj\\",
+      "outputPath": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Data\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Hossam\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -2638,8 +2638,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj": {
-              "projectPath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj"
+            "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj": {
+              "projectPath": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj"
             }
           }
         }

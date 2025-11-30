@@ -9,61 +9,85 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = CarRentalFrontOffice.Web
 build_property.RootNamespace = CarRentalFrontOffice.Web
-build_property.ProjectDir = C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\
+build_property.ProjectDir = D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web
+build_property.MSBuildProjectDirectory = D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Web
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Login.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDaGFuZ2VQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Register.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Create.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25cQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Details.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25cRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Index.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Location/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9jYXRpb25cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/Error.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Reservation/Verify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzZXJ2YXRpb25cVmVyaWZ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Vehicule/Details.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Vehicule/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bGVcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Vehicule/Index.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Vehicule/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVoaWN1bGVcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/_ViewImports.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/_ViewStart.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/_Layout.cshtml]
+[D:/PROJETS 4IIR/CarRentalFrontOffice/CarRentalFrontOffice.Web/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-g219z9z8gy

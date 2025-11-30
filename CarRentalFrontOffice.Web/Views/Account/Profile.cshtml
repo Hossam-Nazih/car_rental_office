@@ -1,0 +1,99 @@
+@model CarRentalFrontOffice.Models.Client
+
+@{
+    ViewData["Title"] = "Mon Profil";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h3>Mon Profil</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Nom complet:</strong>
+                        <p>@Model.Prenom @Model.Nom</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Email:</strong>
+                        <p>@Model.Email</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Téléphone:</strong>
+                        <p>@Model.Telephone</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Numéro de permis:</strong>
+                        <p>@Model.NumeroPermis</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <strong>Adresse:</strong>
+                        <p>@Model.Adresse</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Date d'inscription:</strong>
+                        <p>@Model.DateInscription.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Statut:</strong>
+                        <p>
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Actif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactif</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" class="btn btn-primary">✏️ Modifier mon profil</a>
+                    <a asp-action="ChangePassword" class="btn btn-warning">🔒 Changer le mot de passe</a>
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        🗑️ Supprimer mon compte
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Confirmer la suppression</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>⚠️ <strong>Attention!</strong> Cette action est irréversible.</p>
+                <p>Êtes-vous sûr de vouloir supprimer votre compte?</p>
+                <p class="text-muted">Toutes vos réservations actives doivent être annulées avant la suppression.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <form method="post" asp-action="Delete">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

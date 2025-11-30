@@ -1,0 +1,88 @@
+@model CarRentalFrontOffice.Models.Location
+
+@{
+    ViewData["Title"] = "Vérification de réservation";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger text-center">
+            <h4>❌ @ViewBag.Error</h4>
+            <p>Le code de réservation n'est pas valide.</p>
+        </div>
+    }
+    else if (Model != null)
+    {
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white text-center">
+                <h3>✅ Réservation Confirmée</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h4 class="text-primary">@Model.NumeroReservation</h4>
+                    <span class="badge bg-@(Model.Statut == "Confirmée" ? "success" : "warning") fs-5">
+                        @Model.Statut
+                    </span>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>🚗 Véhicule</h5>
+                        <p>
+                            <strong>@Model.Vehicule?.Marque @Model.Vehicule?.Modele</strong><br />
+                            Type: @Model.Vehicule?.TypeVehicule?.Nom<br />
+                            Immatriculation: @Model.Vehicule?.Immatriculation<br />
+                            Couleur: @Model.Vehicule?.Couleur
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5>👤 Client</h5>
+                        <p>
+                            Nom: @Model.Client?.Prenom @Model.Client?.Nom<br />
+                            Téléphone: @Model.Client?.Telephone
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>📅 Période</h5>
+                        <p>
+                            <strong>Début:</strong> @Model.DateDebut.ToString("dd/MM/yyyy")<br />
+                            <strong>Fin:</strong> @Model.DateFin.ToString("dd/MM/yyyy")<br />
+                            <strong>Durée:</strong> @((Model.DateFin - Model.DateDebut).Days) jour(s)
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5>💰 Montant</h5>
+                        <p class="fs-3 text-success">
+                            <strong>@Model.MontantTotal.ToString("C")</strong>
+                        </p>
+                    </div>
+                </div>
+
+                @if (Model.Vehicule?.ImageUrl != null)
+                {
+                    <hr />
+                    <div class="text-center">
+                        <img src="@Model.Vehicule.ImageUrl" 
+                             alt="@Model.Vehicule.Marque" 
+                             class="img-fluid rounded" 
+                             style="max-height: 300px;" />
+                    </div>
+                }
+            </div>
+            <div class="card-footer text-center text-muted">
+                <small>Réservation effectuée le @Model.DateDemande.ToString("dd/MM/yyyy à HH:mm")</small>
+            </div>
+        </div>
+    }
+</div>

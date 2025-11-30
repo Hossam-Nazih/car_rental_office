@@ -53,11 +53,17 @@ namespace CarRentalFrontOffice.Web.Controllers
             
             if (vehicule == null)
             {
-                return NotFound();
+                TempData["Error"] = "Véhicule introuvable.";
+                return RedirectToAction("Index", "Vehicule");
             }
             
-            ViewBag.Vehicule = vehicule;
-            return View();
+            if (!vehicule.EstDisponible)
+            {
+                TempData["Error"] = "Ce véhicule n'est pas disponible.";
+                return RedirectToAction("Details", "Vehicule", new { id = vehiculeId });
+            }
+            
+            return View(vehicule);
         }
         
         [HttpPost]
@@ -67,6 +73,19 @@ namespace CarRentalFrontOffice.Web.Controllers
             try
             {
                 var clientId = GetCurrentClientId();
+                
+                // Validate dates
+                if (dateDebut < DateTime.Today)
+                {
+                    TempData["Error"] = "La date de début ne peut pas être dans le passé.";
+                    return RedirectToAction("Create", new { vehiculeId });
+                }
+                
+                if (dateFin <= dateDebut)
+                {
+                    TempData["Error"] = "La date de fin doit être postérieure à la date de début.";
+                    return RedirectToAction("Create", new { vehiculeId });
+                }
                 
                 // Vérifier la disponibilité
                 var isAvailable = await _locationService.IsVehicleAvailableAsync(vehiculeId, dateDebut, dateFin);
@@ -83,11 +102,18 @@ namespace CarRentalFrontOffice.Web.Controllers
                 var client = await _clientRepository.GetByIdAsync(clientId);
                 if (client != null)
                 {
-                    await _emailService.SendReservationConfirmationAsync(
-                        client.Email,
-                        $"{client.Prenom} {client.Nom}",
-                        location.NumeroReservation ?? "N/A"
-                    );
+                    try
+                    {
+                        await _emailService.SendReservationConfirmationAsync(
+                            client.Email,
+                            $"{client.Prenom} {client.Nom}",
+                            location.NumeroReservation ?? "N/A"
+                        );
+                    }
+                    catch
+                    {
+                        // Email failure shouldn't block reservation
+                    }
                 }
                 
                 TempData["Success"] = "Votre demande de location a été enregistrée avec succès!";
@@ -99,6 +125,108 @@ namespace CarRentalFrontOffice.Web.Controllers
                 return RedirectToAction("Create", new { vehiculeId });
             }
         }
+        [HttpGet]
+public async Task<IActionResult> Edit(int id)
+{
+    var location = await _locationService.GetLocationDetailsAsync(id);
+    
+    if (location == null)
+    {
+        return NotFound();
+    }
+    
+    var clientId = GetCurrentClientId();
+    if (location.ClientId != clientId)
+    {
+        return Forbid();
+    }
+    
+    // Check if can be modified
+    if (!await _locationService.CanModifyLocationAsync(id))
+    {
+        TempData["Error"] = "Cette réservation ne peut plus être modifiée.";
+        return RedirectToAction("Details", new { id });
+    }
+    
+    ViewBag.Location = location;
+    return View(location);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Edit(int id, DateTime dateDebut, DateTime dateFin)
+{
+    try
+    {
+        var location = await _locationService.GetLocationDetailsAsync(id);
+        
+        if (location == null)
+        {
+            return NotFound();
+        }
+        
+        var clientId = GetCurrentClientId();
+        if (location.ClientId != clientId)
+        {
+            return Forbid();
+        }
+        
+        // Validate dates
+        if (dateDebut < DateTime.Today)
+        {
+            TempData["Error"] = "La date de début ne peut pas être dans le passé.";
+            return RedirectToAction("Edit", new { id });
+        }
+        
+        if (dateFin <= dateDebut)
+        {
+            TempData["Error"] = "La date de fin doit être postérieure à la date de début.";
+            return RedirectToAction("Edit", new { id });
+        }
+        
+        // Update the location
+        await _locationService.UpdateLocationAsync(id, dateDebut, dateFin);
+        
+        TempData["Success"] = "Réservation mise à jour avec succès!";
+        return RedirectToAction("Details", new { id });
+    }
+    catch (Exception ex)
+    {
+        TempData["Error"] = $"Erreur: {ex.Message}";
+        return RedirectToAction("Edit", new { id });
+    }
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Cancel(int id)
+{
+    try
+    {
+        var location = await _locationService.GetLocationDetailsAsync(id);
+        
+        if (location == null)
+        {
+            return NotFound();
+        }
+        
+        var clientId = GetCurrentClientId();
+        if (location.ClientId != clientId)
+        {
+            return Forbid();
+        }
+        
+        await _locationService.CancelLocationAsync(id);
+        
+        TempData["Success"] = "Réservation annulée avec succès.";
+        return RedirectToAction("Index");
+    }
+    catch (Exception ex)
+    {
+        TempData["Error"] = $"Erreur: {ex.Message}";
+        return RedirectToAction("Details", new { id });
+    }
+}
         
         public async Task<IActionResult> Details(int id)
         {
@@ -109,7 +237,6 @@ namespace CarRentalFrontOffice.Web.Controllers
                 return NotFound();
             }
             
-            // Vérifier que c'est bien le client de cette location
             var clientId = GetCurrentClientId();
             if (location.ClientId != clientId)
             {
@@ -140,12 +267,30 @@ namespace CarRentalFrontOffice.Web.Controllers
         }
         
         [HttpGet]
-        public async Task<IActionResult> CheckAvailability(int vehiculeId, DateTime dateDebut, DateTime dateFin)
+        [AllowAnonymous]
+        public async Task<IActionResult> CheckAvailability(int vehiculeId, string dateDebut, string dateFin)
         {
-            var isAvailable = await _locationService.IsVehicleAvailableAsync(vehiculeId, dateDebut, dateFin);
-            var cost = isAvailable ? await _locationService.CalculateTotalCostAsync(vehiculeId, dateDebut, dateFin) : 0;
-            
-            return Json(new { available = isAvailable, cost });
+            try
+            {
+                if (!DateTime.TryParse(dateDebut, out DateTime dateDebutParsed))
+                {
+                    return Json(new { available = false, error = "Date de début invalide" });
+                }
+                
+                if (!DateTime.TryParse(dateFin, out DateTime dateFinParsed))
+                {
+                    return Json(new { available = false, error = "Date de fin invalide" });
+                }
+                
+                var isAvailable = await _locationService.IsVehicleAvailableAsync(vehiculeId, dateDebutParsed, dateFinParsed);
+                var cost = isAvailable ? await _locationService.CalculateTotalCostAsync(vehiculeId, dateDebutParsed, dateFinParsed) : 0;
+                
+                return Json(new { available = isAvailable, cost });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { available = false, error = ex.Message });
+            }
         }
     }
 }

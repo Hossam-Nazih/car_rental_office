@@ -120,11 +120,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj",
+      "projectUniqueName": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj",
       "projectName": "CarRentalFrontOffice.Models",
-      "projectPath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj",
+      "projectPath": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\CarRentalFrontOffice.Models.csproj",
       "packagesPath": "C:\\Users\\Hossam\\.nuget\\packages\\",
-      "outputPath": "C:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\obj\\",
+      "outputPath": "D:\\PROJETS 4IIR\\CarRentalFrontOffice\\CarRentalFrontOffice.Models\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Hossam\\AppData\\Roaming\\NuGet\\NuGet.Config"

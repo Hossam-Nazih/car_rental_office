@@ -1,93 +1,222 @@
 @model CarRentalFrontOffice.Models.Location
 
 @{
-    ViewData["Title"] = "Nouvelle Réservation";
-    var vehicule = ViewBag.Vehicule as CarRentalFrontOffice.Models.Vehicule;
+    ViewData["Title"] = "Détails de la réservation";
+    var canModify = Model.Statut == "En attente" && Model.DateDebut > DateTime.Now;
+    var canCancel = Model.Statut == "En attente" || Model.Statut == "Confirmée";
 }
 
-<h1>Nouvelle Réservation</h1>
+<div class="row">
+    <div class="col-md-12 mb-3">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            ← Retour à mes réservations
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
 <div class="row">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header">
-                <h4>Véhicule sélectionné</h4>
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>Détails de la réservation</h4>
+                <div>
+                    @if (canModify)
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.LocationId" class="btn btn-sm btn-warning">
+                            ✏️ Modifier
+                        </a>
+                    }
+                    @if (canCancel)
+                    {
+                        <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal">
+                            ❌ Annuler
+                        </button>
+                    }
+                </div>
             </div>
             <div class="card-body">
-                @if (!string.IsNullOrEmpty(vehicule?.ImageUrl))
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Numéro de réservation:</strong>
+                        <p class="fs-5 text-primary">@Model.NumeroReservation</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Statut:</strong>
+                        <p>
+                            @switch (Model.Statut)
+                            {
+                                case "En attente":
+                                    <span class="badge bg-warning fs-6">En attente</span>
+                                    break;
+                                case "Confirmée":
+                                    <span class="badge bg-success fs-6">Confirmée</span>
+                                    break;
+                                case "Annulée":
+                                    <span class="badge bg-danger fs-6">Annulée</span>
+                                    break;
+                                case "Terminée":
+                                    <span class="badge bg-secondary fs-6">Terminée</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-info fs-6">@Model.Statut</span>
+                                    break;
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5 class="mt-4 mb-3">Informations du véhicule</h5>
+                @if (Model.Vehicule != null)
                 {
-                    <img src="@vehicule.ImageUrl" class="img-fluid rounded mb-3" alt="@vehicule.Marque @vehicule.Modele" />
+                    <div class="row">
+                        <div class="col-md-4">
+                            @if (!string.IsNullOrEmpty(Model.Vehicule.ImageUrl))
+                            {
+                                <img src="@Model.Vehicule.ImageUrl" class="img-fluid rounded" alt="@Model.Vehicule.Marque" />
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <p>
+                                <strong>Véhicule:</strong> @Model.Vehicule.Marque @Model.Vehicule.Modele<br />
+                                <strong>Type:</strong> @Model.Vehicule.TypeVehicule?.Nom<br />
+                                <strong>Immatriculation:</strong> @Model.Vehicule.Immatriculation<br />
+                                <strong>Couleur:</strong> @Model.Vehicule.Couleur<br />
+                                <strong>Places:</strong> @Model.Vehicule.NombrePlaces
+                            </p>
+                        </div>
+                    </div>
                 }
-                <h5>@vehicule?.Marque @vehicule?.Modele</h5>
+
+                <hr />
+
+                <h5 class="mt-4 mb-3">Période de location</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Date de début:</strong>
+                        <p class="fs-5">@Model.DateDebut.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Date de fin:</strong>
+                        <p class="fs-5">@Model.DateFin.ToString("dd/MM/yyyy")</p>
+                    </div>
+                </div>
                 <p>
-                    <strong>Type:</strong> @vehicule?.TypeVehicule?.Nom<br />
-                    <strong>Places:</strong> @vehicule?.NombrePlaces<br />
-                    <strong>Tarif:</strong> <span class="text-success">@vehicule?.TarifJournalier.ToString("C")/jour</span>
+                    <strong>Durée:</strong> @((Model.DateFin - Model.DateDebut).Days) jour(s)
                 </p>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5 class="text-success">Montant total: @Model.MontantTotal.ToString("C")</h5>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a asp-action="DownloadPdf" asp-route-id="@Model.LocationId" class="btn btn-primary">
+                        📄 Télécharger le bon de réservation (PDF)
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-    
-    <div class="col-md-6">
+
+    <div class="col-md-4">
         <div class="card">
             <div class="card-header">
-                <h4>Détails de la location</h4>
+                <h5>QR Code de réservation</h5>
+            </div>
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(Model.QRCode))
+                {
+                    <img src="data:image/png;base64,@Model.QRCode" 
+                         alt="QR Code" 
+                         class="img-fluid mb-3" 
+                         style="max-width: 250px;" />
+                    <p class="text-muted small">
+                        <strong>Scannez ce code</strong> pour accéder rapidement aux détails de votre réservation.
+                    </p>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        QR Code non disponible
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Informations</h5>
             </div>
             <div class="card-body">
-                <form method="post" asp-action="Create" asp-controller="Location">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="vehiculeId" value="@vehicule?.VehiculeId" />
-                    
-                    <div class="mb-3">
-                        <label for="dateDebut" class="form-label">Date de début</label>
-                        <input type="date" class="form-control" id="dateDebut" name="dateDebut" 
-                               min="@DateTime.Now.ToString("yyyy-MM-dd")" required />
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="dateFin" class="form-label">Date de fin</label>
-                        <input type="date" class="form-control" id="dateFin" name="dateFin" 
-                               min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" required />
-                    </div>
-                    
-                    <div id="costEstimate" class="alert alert-info" style="display:none;">
-                        <strong>Coût estimé:</strong> <span id="estimatedCost">-</span>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-success w-100">Confirmer la réservation</button>
-                </form>
+                <p>
+                    <strong>Date de demande:</strong><br />
+                    @Model.DateDemande.ToString("dd/MM/yyyy à HH:mm")
+                </p>
                 
-                <a asp-controller="Vehicule" asp-action="Details" asp-route-id="@vehicule?.VehiculeId" class="btn btn-outline-secondary w-100 mt-2">
-                    Annuler
-                </a>
+                @if (canModify)
+                {
+                    <div class="alert alert-info">
+                        <small>
+                            ✏️ Vous pouvez modifier cette réservation car elle est en attente et la date de début n'est pas encore passée.
+                        </small>
+                    </div>
+                }
+                
+                @if (canCancel && !canModify)
+                {
+                    <div class="alert alert-warning">
+                        <small>
+                            ⚠️ Cette réservation ne peut plus être modifiée mais peut être annulée.
+                        </small>
+                    </div>
+                }
             </div>
         </div>
     </div>
 </div>
 
-@section Scripts {
-    <script>
-        document.getElementById('dateDebut').addEventListener('change', checkAvailability);
-        document.getElementById('dateFin').addEventListener('change', checkAvailability);
-        
-        function checkAvailability() {
-            var dateDebut = document.getElementById('dateDebut').value;
-            var dateFin = document.getElementById('dateFin').value;
-            var vehiculeId = @vehicule?.VehiculeId;
-            
-            if (dateDebut && dateFin) {
-                fetch(`/Location/CheckAvailability?vehiculeId=${vehiculeId}&dateDebut=${dateDebut}&dateFin=${dateFin}`)
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.available) {
-                            document.getElementById('estimatedCost').textContent = data.cost.toFixed(2) + ' MAD';
-                            document.getElementById('costEstimate').style.display = 'block';
-                        } else {
-                            alert('Le véhicule n\'est pas disponible pour ces dates.');
-                            document.getElementById('dateFin').value = '';
-                        }
-                    });
-            }
-        }
-    </script>
-}
+<!-- Cancel Confirmation Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Confirmer l'annulation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>⚠️ Êtes-vous sûr de vouloir annuler cette réservation?</p>
+                <p><strong>Numéro:</strong> @Model.NumeroReservation</p>
+                <p><strong>Période:</strong> @Model.DateDebut.ToString("dd/MM/yyyy") - @Model.DateFin.ToString("dd/MM/yyyy")</p>
+                <p class="text-muted">Cette action ne peut pas être annulée.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Non, garder</button>
+                <form method="post" asp-action="Cancel" asp-route-id="@Model.LocationId">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Oui, annuler la réservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -10,3 +10,15 @@ C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.
 C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\refint\CarRentalFrontOffice.Models.dll
 C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.pdb
 C:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\ref\CarRentalFrontOffice.Models.dll
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\bin\Debug\net9.0\CarRentalFrontOffice.Models.deps.json
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\bin\Debug\net9.0\CarRentalFrontOffice.Models.dll
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\bin\Debug\net9.0\CarRentalFrontOffice.Models.pdb
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.AssemblyInfoInputs.cache
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.AssemblyInfo.cs
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.csproj.CoreCompileInputs.cache
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.sourcelink.json
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.dll
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\refint\CarRentalFrontOffice.Models.dll
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\CarRentalFrontOffice.Models.pdb
+D:\PROJETS 4IIR\CarRentalFrontOffice\CarRentalFrontOffice.Models\obj\Debug\net9.0\ref\CarRentalFrontOffice.Models.dll

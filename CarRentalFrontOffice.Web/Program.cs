@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using CarRentalFrontOffice.Data;
 using CarRentalFrontOffice.Data.Repositories;
 using CarRentalFrontOffice.Services;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,7 +47,24 @@ builder.Services.AddAuthentication("ClientAuth")
         options.SlidingExpiration = true;
     });
 
+// Configure Localization
+var supportedCultures = new[] { new CultureInfo("fr-FR") };
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("fr-FR");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
+
 var app = builder.Build();
+
+// Use Request Localization
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("fr-FR"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures
+});
 
 // Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
